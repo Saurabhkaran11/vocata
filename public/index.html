@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocata — find the right professionals, verified</title>
+<meta name="description" content="Describe who you need in one sentence. Six AI agents return a shortlist of professionals, each checked against the brief, with a first message ready to send.">
+<meta name="theme-color" content="#0E5A4B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vocata — find the right professionals, verified">
+<meta property="og:description" content="Describe who you need in one sentence. Six AI agents return a shortlist of professionals, each checked against the brief, with a first message ready to send.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#q">Skip to search</a>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Vocata home"><span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5 8 13l5.5-9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vocata</a>
+    <span class="mode" id="mode"><i class="dot"></i><span>Connecting…</span></span>
+  </header>
+
+  <section class="hero">
+    <h1>Find the right professionals, verified.</h1>
+    <p>Describe who you need. Six agents turn it into a brief, pick a data source, pull profiles, check that each person really does the job, and draft your first message.</p>
+    <form class="search" id="form">
+      <input id="q" name="q" autocomplete="off" maxlength="500" placeholder="e.g. Structural engineers in Dubai with 8+ years in high-rise projects" aria-label="Who are you looking for?">
+      <button class="btn" id="go" type="submit">Find people</button>
+    </form>
+    <div class="gate" id="gate" hidden>
+      <label for="code">Access code</label>
+      <input id="code" type="password" autocomplete="off" placeholder="Enter the code you were given">
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="stage" aria-label="Search results">
+    <aside class="panel rail" aria-label="Agent progress">
+      <p class="eyebrow">Agent run</p>
+      <div id="agents" aria-live="polite"></div>
+      <footer id="railfoot">Reasoning and imagery run on Runware.</footer>
+    </aside>
+    <main class="panel" id="main">
+      <div class="empty"><h3>Your shortlist appears here</h3><p>Pick an example above or describe a profession, a place and any must-haves.</p></div>
+    </main>
+  </section>
+
+  <section class="band" aria-labelledby="who">
+    <p class="eyebrow">Who it is for</p>
+    <h2 id="who">Built for work that starts with a list of the right people.</h2>
+    <div class="three">
+      <div><h3>Recruiters</h3><p>Source licensed and specialist roles where the job title alone is not proof.</p></div>
+      <div><h3>Sales teams</h3><p>Build prospect lists by profession and place, with a first message attached.</p></div>
+      <div><h3>Expert networks</h3><p>Find practitioners for a consultation and show why each one qualifies.</p></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="why">
+    <p class="eyebrow">Why it is different</p>
+    <h2 id="why">Every person comes with the reason.</h2>
+    <div class="three">
+      <div><h3>Checked, not just matched</h3><p>A separate Verifier scores each profile against the brief and rejects adjacent titles.</p></div>
+      <div><h3>Evidence you can read</h3><p>Each score lists the facts behind it. Rejected profiles stay one click away.</p></div>
+      <div><h3>You approve every cost</h3><p>Before a paid data lookup, you see the provider, the request and the price.</p></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq">
+    <p class="eyebrow">Questions</p>
+    <h2 id="faq">Good to know before you search.</h2>
+    <div class="faq">
+      <details><summary>Are the people real?</summary><p>In sample mode, no: every profile is fictional, generated to show the workflow, and labelled “Sample”. In live mode, profiles come from a professional data provider through Glasser and link to their source.</p></details>
+      <details><summary>Is a fit score a credential check?</summary><p>No. A score is an automated judgement from the profile data it was given. Confirm licences and qualifications with the issuing body before relying on them.</p></details>
+      <details><summary>What happens to my searches?</summary><p>Vocata does not store them. Your request is sent to the AI and data providers to produce the shortlist, and the result lives in your browser until you leave the page. See the <a href="/privacy">privacy notice</a>.</p></details>
+      <details><summary>How should I use the results?</summary><p>For professional contact only, and within the law that applies to you. The <a href="/terms">terms</a> set out what is not allowed.</p></details>
+    </div>
+  </section>
+
+  <section class="cta" id="cta" hidden>
+    <h2>Want live data for your team?</h2>
+    <p>Tell us which professions you search for and we will set you up.</p>
+    <a class="btn" id="cta-link" href="/">Request access</a>
+  </section>
+
+  <footer class="site-footer">
+    <div class="brand small"><span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5 8 13l5.5-9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vocata</div>
+    <nav aria-label="Footer"><a href="/">Search</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+    <p>© 2026 Vocata. Reasoning and imagery on Runware. People data through Glasser.</p>
+  </footer>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>
