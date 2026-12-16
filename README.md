@@ -56,6 +56,19 @@ Verifier, Dossier Writer and Art Director run in parallel. Progress streams to t
 
 Any host that runs a Node process or a container works.
 
+### Vercel
+
+```bash
+vercel link
+vercel env add RUNWARE_API_KEY production
+vercel env add TRUST_PROXY production   # value: 1
+vercel deploy --prod
+```
+
+Vercel imports `server.js` and calls its exported handler; `vercel.json` adds the security headers to static files. On Vercel the rate limiter and pending approvals are kept per function instance, so limits are approximate. For strict limits or live paid lookups at scale, move that state to a shared store or use the single-container option below.
+
+### Container
+
 ```bash
 docker build -t vocata .
 docker run -p 8080:8080 --env-file .env vocata
