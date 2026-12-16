@@ -2,7 +2,7 @@
 
 Describe who you need in one sentence. Six AI agents return a shortlist of professionals, each checked against the brief, with a summary and a first message ready to send.
 
-**Live demo:** https://vocata-ruby.vercel.app · **Presentation:** [12 slides, PDF](pitch-deck/vocata-pitch-deck.pdf)
+**Live demo:** https://vocata-ruby.vercel.app · **Presentation:** [12 slides, PDF](pitch-deck/vocata-pitch-deck.pdf) · **Demo script:** [two-minute walkthrough](pitch-deck/demo-script.md)
 
 ## Presentation
 
@@ -19,7 +19,7 @@ The full deck is [`pitch-deck/vocata-pitch-deck.pdf`](pitch-deck/vocata-pitch-de
 <tr><td width="50%"><a href="pitch-deck/slides/12-ask.jpg"><img src="pitch-deck/slides/12-ask.jpg" alt="Slide 12: What comes next"></a></td><td width="50%"></td></tr>
 </table>
 
-The same deck opens as a web page from `pitch-deck/index.html`. The demo runs on fictional sample profiles; live Glasser data is built but not yet tested. The price and the ask in the deck are proposals. The `pitch-deck` folder is not part of the deployed app.
+A two-minute demo video script is in [`pitch-deck/demo-script.md`](pitch-deck/demo-script.md). The same deck opens as a web page from `pitch-deck/index.html`. The demo runs on fictional sample profiles; live Glasser data is built but not yet tested. The price and the ask in the deck are proposals. The `pitch-deck` folder is not part of the deployed app.
 
 ## Quick start
 
