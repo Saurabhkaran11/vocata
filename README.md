@@ -2,6 +2,25 @@
 
 Describe who you need in one sentence. Six AI agents return a shortlist of professionals, each checked against the brief, with a summary and a first message ready to send.
 
+**Live demo:** https://vocata-ruby.vercel.app · **Presentation:** [12 slides, PDF](pitch-deck/vocata-pitch-deck.pdf)
+
+## Presentation
+
+[![Slide 1: Cover: find the right professionals, verified](pitch-deck/slides/01-cover.jpg)](pitch-deck/vocata-pitch-deck.pdf)
+
+The full deck is [`pitch-deck/vocata-pitch-deck.pdf`](pitch-deck/vocata-pitch-deck.pdf). Click any slide to see it full size.
+
+<table>
+<tr><td width="50%"><a href="pitch-deck/slides/02-problem.jpg"><img src="pitch-deck/slides/02-problem.jpg" alt="Slide 2: The problem"></a></td><td width="50%"><a href="pitch-deck/slides/03-goal.jpg"><img src="pitch-deck/slides/03-goal.jpg" alt="Slide 3: What we set out to solve"></a></td></tr>
+<tr><td width="50%"><a href="pitch-deck/slides/04-solution.jpg"><img src="pitch-deck/slides/04-solution.jpg" alt="Slide 4: The solution"></a></td><td width="50%"><a href="pitch-deck/slides/05-agents.jpg"><img src="pitch-deck/slides/05-agents.jpg" alt="Slide 5: Six agents, one run"></a></td></tr>
+<tr><td width="50%"><a href="pitch-deck/slides/06-output.jpg"><img src="pitch-deck/slides/06-output.jpg" alt="Slide 6: What the user gets"></a></td><td width="50%"><a href="pitch-deck/slides/07-design.jpg"><img src="pitch-deck/slides/07-design.jpg" alt="Slide 7: System design"></a></td></tr>
+<tr><td width="50%"><a href="pitch-deck/slides/08-stack.jpg"><img src="pitch-deck/slides/08-stack.jpg" alt="Slide 8: The resources"></a></td><td width="50%"><a href="pitch-deck/slides/09-apis.jpg"><img src="pitch-deck/slides/09-apis.jpg" alt="Slide 9: How the APIs are used"></a></td></tr>
+<tr><td width="50%"><a href="pitch-deck/slides/10-proof.jpg"><img src="pitch-deck/slides/10-proof.jpg" alt="Slide 10: Where we are"></a></td><td width="50%"><a href="pitch-deck/slides/11-market.jpg"><img src="pitch-deck/slides/11-market.jpg" alt="Slide 11: Who buys it"></a></td></tr>
+<tr><td width="50%"><a href="pitch-deck/slides/12-ask.jpg"><img src="pitch-deck/slides/12-ask.jpg" alt="Slide 12: What comes next"></a></td><td width="50%"></td></tr>
+</table>
+
+The same deck opens as a web page from `pitch-deck/index.html`. The demo runs on fictional sample profiles; live Glasser data is built but not yet tested. The price and the ask in the deck are proposals. The `pitch-deck` folder is not part of the deployed app.
+
 ## Quick start
 
 ```bash
@@ -102,7 +121,3 @@ lib/core.js      Pure helpers: parsing, result alignment, rate limiter
 public/          Page, styles, client script, legal pages
 test/            Unit and server tests
 ```
-
-## Pitch deck
-
-The 12-slide deck is in [`pitch-deck/`](pitch-deck/): open [`vocata-pitch-deck.pdf`](pitch-deck/vocata-pitch-deck.pdf) to read or present it, or `pitch-deck/index.html` in a browser. The folder is not part of the deployed app.
