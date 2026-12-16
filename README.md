@@ -102,3 +102,7 @@ lib/core.js      Pure helpers: parsing, result alignment, rate limiter
 public/          Page, styles, client script, legal pages
 test/            Unit and server tests
 ```
+
+## Pitch deck
+
+The 12-slide deck is in [`pitch-deck/`](pitch-deck/): open [`vocata-pitch-deck.pdf`](pitch-deck/vocata-pitch-deck.pdf) to read or present it, or `pitch-deck/index.html` in a browser. The folder is not part of the deployed app.

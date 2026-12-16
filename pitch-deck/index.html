@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocata pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+* { margin: 0; }
+html { background: #0B1513; }
+body { font: 32px/1.2 sans-serif; padding: 24px 0; }
+.frame { width: min(100vw - 32px, 1600px); aspect-ratio: 16 / 9; margin: 0 auto 24px; overflow: hidden; border-radius: 12px; position: relative; }
+.frame > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: absolute; left: 0; top: 0; isolation: isolate; transform-origin: 0 0; transform: scale(var(--k, 1)); }
+aside { display: none !important; }
+p, li, h1, h2, h3 { overflow-wrap: break-word; text-wrap: pretty; }
+.wires { position: absolute; left: 0; top: 0; pointer-events: none; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html { background: none; } body { padding: 0; }
+  * { animation: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .frame { width: 1920px; height: 1080px; aspect-ratio: auto; margin: 0; border-radius: 0; break-after: page; break-inside: avoid; }
+  .frame > section { transform: none !important; }
+}
+</style>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="frame"><section id="cover" class="dark haspic" data-transition="fade">
+<div class="brandrow"><svg aria-label="Vocata mark" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0E5A4B"/><path d="M16 18 32 46l16-28" fill="none" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vocata</span></div>
+<div class="spacer"></div>
+<p class="eyebrow">Multi-agent people search</p>
+<h1>Find the right professionals, verified.</h1>
+<p class="lede">Describe who you need in one sentence. Six AI agents return a checked shortlist with a first message ready to send.</p>
+<img class="pic" src="images/cover.jpg" alt="3D render of glowing glass profile cards floating in a dark space">
+<aside>Open with the one-line promise. Vocata finds people by profession and checks that each one really does the job before you see them.</aside>
+</section></div>
+<div class="frame"><section id="problem" class="haspic" data-transition="fade">
+<p class="eyebrow">The problem</p>
+<h2>Searching by job title finds the wrong people.</h2>
+<div class="points">
+<div class="point"><h3>Titles lie</h3><p class="small">A search for “pediatric nurse” also returns school nurses, neonatal nurses and people who left the field years ago.</p></div>
+<div class="point"><h3>Checking is manual</h3><p class="small">Someone opens each profile, reads it, and decides whether the person really does the job. That work does not scale.</p></div>
+<div class="point"><h3>Data is scattered</h3><p class="small">Good people data sits behind many paid providers, each with its own contract, schema and price.</p></div>
+</div>
+<img class="pic" src="images/problem.jpg" alt="3D render of many dull glass cards tumbling in the dark, with a single card glowing green">
+<aside>Three reasons this is painful today. Title search is noisy, verification is manual, and the data is split across vendors. The picture is the point: the one right person is in there, buried among look-alikes.</aside>
+</section></div>
+<div class="frame"><section id="goal" class="dark haspic" data-transition="fade">
+<p class="eyebrow">What we set out to solve</p>
+<h2>A useful answer needs three things.</h2>
+<div class="points">
+<div class="point"><h3>It understands the request</h3><p class="small">Plain language goes in. The profession, the place and the must-haves come out as a structured brief.</p></div>
+<div class="point"><h3>It proves every match</h3><p class="small">Each person is checked against the brief, with the evidence shown and the near-misses rejected.</p></div>
+<div class="point"><h3>It asks before it spends</h3><p class="small">Paid data lookups show their price first and wait for a click.</p></div>
+</div>
+<img class="pic" src="images/goal.jpg" alt="3D render of one glowing card raised inside a ring of light, above a row of dim cards">
+<aside>This is the problem statement turned into requirements. Everything in the product maps to one of these three: the Brief Analyst, the Verifier, and the approval step.</aside>
+</section></div>
+<div class="frame"><section id="solution" class="accent haspic" data-transition="fade">
+<p class="eyebrow">The solution</p>
+<h1>One sentence in. A verified shortlist out.</h1>
+<p class="lede">Vocata reads the request, picks the data source, pulls profiles, rejects the near-misses and drafts the outreach.</p>
+<img class="pic" src="images/solution.jpg" alt="3D render of dull cards falling into a glowing glass funnel, with a neat lit stack below">
+<aside>This is the whole product in one line. The user types who they need and gets back people who have been checked.</aside>
+</section></div>
+<div class="frame"><section id="agents" class="dark" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2>Six agents, one run.</h2>
+<div class="row">
+<div class="cell"><span class="num">1</span><h3>Brief Analyst</h3><p class="small">Turns the request into titles, place and must-haves.</p></div>
+<div class="cell"><span class="num">2</span><h3>Source Scout</h3><p class="small">Picks a data endpoint and shows its price.</p></div>
+<div class="cell"><span class="num">3</span><h3>Retriever</h3><p class="small">Pulls profiles once a person approves the cost.</p></div>
+<div class="cell"><span class="num">4</span><h3>Verifier</h3><p class="small">Scores each person and rejects adjacent titles.</p></div>
+<div class="cell"><span class="num">5</span><h3>Dossier Writer</h3><p class="small">Writes the summary and a first message.</p></div>
+<div class="cell"><span class="num">6</span><h3>Art Director</h3><p class="small">Generates a cover image for the shortlist.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small">Agents 4, 5 and 6 run in parallel. A paid lookup never starts without a click.</p>
+<aside>Walk left to right. Stress the approval step before any paid lookup, and that verification is a separate agent from retrieval.</aside>
+</section></div>
+<div class="frame"><section id="output" data-transition="fade">
+<p class="eyebrow">What the user gets</p>
+<h2>Every person comes with the reason.</h2>
+<div class="split">
+<div class="profile">
+<div class="phead"><div class="avatar">NS</div><div><p class="pname">Nadia Sulaiman</p><p class="small">High-Rise Structural Engineer · Dubai</p></div><div class="score">100</div></div>
+<p class="pill">Strong match · sample profile</p>
+<p class="tick">Title matches the brief exactly<br>Location matches the brief<br>Tower project experience stated</p>
+<p class="quote">Outreach draft, written from her background and ready to copy.</p>
+</div>
+<div class="col">
+<div class="point"><h3>A fit score with evidence</h3><p class="small">Each score lists the facts behind it, so a reviewer can disagree quickly.</p></div>
+<div class="point"><h3>Near-misses are shown, not hidden</h3><p class="small">Rejected profiles stay one click away with the reason they failed.</p></div>
+<div class="point"><h3>Ready to act on</h3><p class="small">A summary, a first message and a CSV export for every shortlist.</p></div>
+</div>
+</div>
+<aside>The card on the left is from the working product, on its fictional sample data. Point at the evidence lines: that is what separates this from a plain title search.</aside>
+</section></div>
+<div class="frame"><section id="design" class="dark" data-transition="fade">
+<p class="eyebrow">System design</p>
+<h2>One request, start to finish.</h2>
+<div class="host">
+<svg class="wires" viewBox="0 0 1664 620" width="1664" height="620" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8FC7B6"/></marker></defs><line x1="280" y1="280" x2="460" y2="280" stroke="#8FC7B6" stroke-width="3" marker-end="url(#arrow)"/><line x1="460" y1="340" x2="280" y2="340" stroke="#8FC7B6" stroke-width="3" marker-end="url(#arrow)"/><line x1="1060" y1="90" x2="1264" y2="90" stroke="#8FC7B6" stroke-width="3" marker-end="url(#arrow)"/><line x1="1060" y1="310" x2="1264" y2="310" stroke="#8FC7B6" stroke-width="3" marker-end="url(#arrow)"/><line x1="1060" y1="530" x2="1264" y2="530" stroke="#8FC7B6" stroke-width="3" marker-end="url(#arrow)"/></svg>
+<div class="node" style="left:0; top:190px; width:280px; height:240px"><h3>Browser</h3><p class="small">Search box, live agent rail, results</p></div>
+<div class="node core" style="left:460px; top:40px; width:600px; height:540px"><h3>Vocata server</h3><p class="small">One Node.js function on Vercel</p>
+<div class="chiprow"><p class="chip">1 Brief Analyst</p><p class="chip">2 Source Scout</p></div>
+<div class="chiprow"><p class="chip">3 Retriever</p><p class="chip">4 Verifier</p></div>
+<div class="chiprow"><p class="chip">5 Dossier Writer</p><p class="chip">6 Art Director</p></div>
+<p class="small">Agents 4, 5 and 6 run in parallel. Paid lookups wait for the user’s approval.</p></div>
+<div class="node" style="left:1264px; top:0; width:400px; height:180px"><h3>Runware chat API</h3><p class="small">The language model behind five agents</p></div>
+<div class="node" style="left:1264px; top:220px; width:400px; height:180px"><h3>Runware image API</h3><p class="small">Cover art for every shortlist</p></div>
+<div class="node" style="left:1264px; top:440px; width:400px; height:180px"><h3>Glasser data API</h3><p class="small">Catalog, endpoint search and paid lookups</p></div>
+<p class="edge" style="left:288px; top:236px; width:164px">request</p>
+<p class="edge" style="left:288px; top:350px; width:164px">live updates</p>
+<p class="edge" style="left:1068px; top:48px; width:188px">reasoning</p>
+<p class="edge" style="left:1068px; top:268px; width:188px">cover image</p>
+<p class="edge" style="left:1068px; top:488px; width:188px">people data</p>
+</div>
+<aside>Left to right. The browser sends one sentence and gets a live stream of agent updates back. The server is a single small function that runs the six agents in order, with the last three in parallel. It calls only two outside services: Runware for the language and image models, and Glasser for people data. The server also holds the guards: a rate limit, timeouts, input checks, and the approval step before any paid lookup.</aside>
+</section></div>
+<div class="frame"><section id="stack" class="haspic" data-transition="fade">
+<p class="eyebrow">The resources</p>
+<h2>Two API keys and one small server.</h2>
+<div class="pairs">
+<div class="pair"><div class="cell"><span class="num">1</span><h3>Runware key</h3><p class="small">Text and image models, paid per call.</p></div><div class="cell"><span class="num">2,758</span><h3>Glasser endpoints</h3><p class="small">105 providers, counted on 15 Dec 2026.</p></div></div>
+<div class="pair"><div class="cell"><span class="num">0</span><h3>Installed packages</h3><p class="small">Plain Node.js, deployed on Vercel.</p></div><div class="cell"><span class="num">10</span><h3>Automated tests</h3><p class="small">Run on GitHub at every push.</p></div></div>
+</div>
+<img class="pic" src="images/stack.jpg" alt="3D render of two glowing keys, one green and one amber, floating above a small dark server cube">
+<aside>The point is leverage. We do not train models or license data sets. Runware gives us the models, Glasser gives us the data catalog, and the product itself is one small server with no installed packages. Endpoint and provider counts come from Glasser's public catalog on 15 December 2026.</aside>
+</section></div>
+<div class="frame"><section id="apis" data-transition="fade">
+<p class="eyebrow">How the APIs are used</p>
+<h2>Every outside call the product makes.</h2>
+<div class="trow thead"><p class="tc th c1">Service</p><p class="tc th c2">API call</p><p class="tc th c3">What it does for us</p><p class="tc th c4">Status</p></div>
+<div class="trow"><p class="tc c1">Runware</p><p class="tc c2">POST /v1/chat/completions</p><p class="tc c3 muted">Reads the brief, builds the lookup, verifies each person and writes the dossiers.</p><p class="tc c4 live">Live</p></div>
+<div class="trow"><p class="tc c1">Runware</p><p class="tc c2">POST /v1 with an imageInference task</p><p class="tc c3 muted">Generates the cover for each shortlist, and the 3D pictures in this deck.</p><p class="tc c4 live">Live</p></div>
+<div class="trow"><p class="tc c1">Glasser</p><p class="tc c2">GET /public/catalog</p><p class="tc c3 muted">Lists the data endpoints that fit the profession. Free, no key needed.</p><p class="tc c4 live">Live</p></div>
+<div class="trow"><p class="tc c1">Glasser</p><p class="tc c2">POST /v1/endpoints/search and /inspect</p><p class="tc c3 muted">Picks one endpoint and reads its input schema and price.</p><p class="tc c4 muted">Built, not yet run live</p></div>
+<div class="trow"><p class="tc c1">Glasser</p><p class="tc c2">POST /v1/runs</p><p class="tc c3 muted">Runs the paid lookup after approval. An idempotency key stops a retry from running it twice.</p><p class="tc c4 muted">Built, not yet run live</p></div>
+<aside>Five rows cover everything that leaves our server. The first three are live today. The last two are written and waiting on a Glasser key, so say that plainly. Models in use: openai:gpt@5.4-mini for text and runware:100@1 for the cover image, both through Runware.</aside>
+</section></div>
+<div class="frame"><section id="proof" class="dark foot" data-transition="fade">
+<p class="eyebrow">Where we are</p>
+<h2>The first build is live and runs end to end.</h2>
+<div class="row">
+<div class="cell"><p class="big">12 s</p><h3>Request to shortlist</h3><p class="small">One full run on the live site, across all six agents.</p></div>
+<div class="cell"><p class="big">6 of 8</p><h3>Verified as a match</h3><p class="small">Tax attorneys in Chicago who advise startups.</p></div>
+<div class="cell"><p class="big">2</p><h3>Near-misses rejected</h3><p class="small">Adjacent titles caught by the Verifier, each with a reason.</p></div>
+</div>
+<p class="source">Measured on vocata-ruby.vercel.app on 15 December 2026 with fictional sample profiles. Live Glasser data is not yet tested.</p>
+<aside>Be straight about this: the site is live and the run is real and timed, but the profiles are sample data. The live data path is written and waits on a Glasser key.</aside>
+</section></div>
+<div class="frame"><section id="market" class="foot" data-transition="fade">
+<p class="eyebrow">Who buys it</p>
+<h2>Anyone whose work starts with a list of the right people.</h2>
+<div class="row">
+<div class="cell"><h3>Recruiters</h3><p class="small">Source licensed and specialist roles where the title alone is not proof.</p></div>
+<div class="cell"><h3>Sales teams</h3><p class="small">Build prospect lists by profession and place, with a first message attached.</p></div>
+<div class="cell"><h3>Expert networks</h3><p class="small">Find practitioners for a consultation and show why each one qualifies.</p></div>
+</div>
+<div class="row tight">
+<div class="cell"><span class="num">$99</span><h3>Per seat each month</h3><p class="small">Planned price. Data lookups are passed through at cost.</p></div>
+<div class="cell"><span class="num">$3.6B</span><h3>Recruitment software</h3><p class="small">Global market in 2025.</p></div>
+<div class="cell"><span class="num">$4.0B</span><h3>Sales intelligence</h3><p class="small">Global market in 2025.</p></div>
+</div>
+<p class="source">Market sizes: Mordor Intelligence (recruitment software) and Grand View Research (sales intelligence), 2025 estimates. Analysts differ.</p>
+<aside>Three buyers with the same need. The $99 price is a proposal, set between Apollo Professional at $79 a seat on annual billing and LinkedIn Recruiter Lite at about $170 a month; both are third-party reported prices. Market sizes are analyst estimates for 2025 and vary by firm: recruitment software ranges from about $2.5 to $3.6 billion, sales intelligence from about $3.2 to $5.1 billion. No size is given for expert networks.</aside>
+</section></div>
+<div class="frame"><section id="ask" class="accent" data-transition="fade">
+<p class="eyebrow">What comes next</p>
+<h2>Live data, saved searches, then the first ten customers.</h2>
+<div class="split">
+<div class="col"><div class="point"><h3>Now</h3><p class="small">Connect a Glasser key and test live lookups with the approval step.</p></div></div>
+<div class="col"><div class="point"><h3>Next</h3><p class="small">Saved searches, team workspaces and export to the CRM.</p></div></div>
+<div class="col"><div class="point"><h3>The ask</h3><p class="small">$500K to fund 12 months and 10 design partners.</p></div></div>
+</div>
+<aside>Close on the ask: $500K for 12 months of runway and 10 design partners. These three figures are a proposal to adjust to your own plan before presenting.</aside>
+</section></div>
+<script>
+const fit = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1920));
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
