@@ -28,12 +28,29 @@ test('health, status and pages respond with security headers', async () => {
   assert.equal(st.ready, false);
   assert.equal(st.agents.length, 6);
   assert.equal(JSON.stringify(st).includes('open-sesame'), false);
-  for (const p of ['/', '/privacy', '/terms', '/styles.css', '/app.js', '/site.js', '/favicon.svg', '/favicon.ico', '/robots.txt']) {
+  for (const p of ['/', '/privacy', '/terms', '/styles.css', '/app.js', '/site.js', '/favicon.svg', '/favicon.ico', '/robots.txt', '/og.jpg']) {
     const r = await fetch(base + p);
     assert.equal(r.status, 200, p);
     assert.match(r.headers.get('content-security-policy'), /script-src 'self'/);
     assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   }
+  // Link-preview tags carry this server's own address; a hostile Host header is never echoed.
+  const home = await (await fetch(base + '/')).text();
+  assert.equal(home.includes('{{'), false);
+  assert.ok(home.includes(`<meta property="og:image" content="${base}/og.jpg">`));
+  const spoofed = await new Promise((resolve, reject) => {
+    require('node:http').get({ host: '127.0.0.1', port: server.address().port, path: '/', headers: { Host: 'evil.test"><script>' } }, r => {
+      let t = ''; r.on('data', c => { t += c; }); r.on('end', () => resolve(t));
+    }).on('error', reject);
+  });
+  assert.equal(spoofed.includes('evil.test'), false);
+  assert.ok(spoofed.includes('<meta property="og:image" content="/og.jpg">'));
+  // Static files revalidate: an unchanged file answers 304 with no body.
+  const css = await fetch(base + '/styles.css');
+  assert.match(css.headers.get('cache-control'), /must-revalidate/);
+  const again = await fetch(base + '/styles.css', { headers: { 'If-None-Match': css.headers.get('etag') } });
+  assert.equal(again.status, 304);
+  assert.equal((await again.text()).length, 0);
   const privacy = await (await fetch(base + '/privacy')).text();
   assert.equal(privacy.includes('{{CONTACT}}'), false);
 });

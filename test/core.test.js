@@ -1,6 +1,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseJSON, cleanProfiles, alignScores, alignDossiers, createRateLimiter, safeEqual, validateQuery } = require('../lib/core');
+const { parseJSON, cleanProfiles, alignScores, alignDossiers, createRateLimiter, safeEqual, validateQuery, signToken, verifyToken, tokenId } = require('../lib/core');
+
+test('approval tokens survive a round trip and reject tampering, other secrets and expiry', () => {
+  let t = 1000;
+  const now = () => t;
+  const plan = { provider: 'acme', input: { title: 'Nurse', limit: 8 } };
+  const token = signToken({ query: 'nurses', plan }, 'secret-a', 5000, now);
+  assert.deepEqual(verifyToken(token, 'secret-a', now).plan, plan);
+  assert.equal(verifyToken(token, 'secret-b', now), null);
+  const [body, mac] = token.split('.');
+  const forged = Buffer.from(JSON.stringify({ query: 'nurses', plan: { ...plan, input: { limit: 9999 } }, exp: 9e15 })).toString('base64url');
+  assert.equal(verifyToken(`${forged}.${mac}`, 'secret-a', now), null);
+  assert.equal(verifyToken(`${body}.${mac}.x`, 'secret-a', now), null);
+  for (const bad of ['', 'abc', '.', null, undefined, 42, {}]) assert.equal(verifyToken(bad, 'secret-a', now), null);
+  t = 7000;
+  assert.equal(verifyToken(token, 'secret-a', now), null);
+  assert.match(tokenId(token), /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  assert.equal(tokenId(token), tokenId(token));
+  assert.notEqual(tokenId(token), tokenId(token + 'x'));
+});
 
 test('parseJSON reads fenced, prefixed and array replies', () => {
   assert.deepEqual(parseJSON('```json\n{"a":1}\n```'), { a: 1 });

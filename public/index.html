@@ -9,6 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vocata — find the right professionals, verified">
 <meta property="og:description" content="Describe who you need in one sentence. Six AI agents return a shortlist of professionals, each checked against the brief, with a first message ready to send.">
+<meta property="og:url" content="{{ORIGIN}}/">
+<meta property="og:image" content="{{ORIGIN}}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vocata: find the right professionals, verified.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ORIGIN}}/og.jpg">
+<link rel="canonical" href="{{ORIGIN}}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -37,9 +45,10 @@
   <section class="stage" aria-label="Search results">
     <aside class="panel rail" aria-label="Agent progress">
       <p class="eyebrow">Agent run</p>
-      <div id="agents" aria-live="polite"></div>
+      <div id="agents"></div>
       <footer id="railfoot">Reasoning and imagery run on Runware.</footer>
     </aside>
+    <p class="sr-only" id="status" role="status"></p>
     <main class="panel" id="main">
       <div class="empty"><h3>Your shortlist appears here</h3><p>Pick an example above or describe a profession, a place and any must-haves.</p></div>
     </main>

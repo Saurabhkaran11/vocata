@@ -21,6 +21,7 @@ Set these in `.env` or in your host's environment. Only the first is required.
 | `GLASSER_API_KEY` | Switches from fictional sample profiles to live people data. Create one at https://app.glasser.ai/keys. |
 | `ACCESS_CODE` | When set, every search needs this code. Use it on any public deployment so strangers cannot spend your credits. |
 | `CONTACT_EMAIL` | Shown on the privacy and terms pages and used by the "Request access" button. |
+| `APPROVAL_SECRET` | Optional. Signs the approval for a paid lookup. Defaults to a value derived from the two keys. |
 | `RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS` | Searches allowed per IP per window. Default 12 per 10 minutes. |
 | `MAX_CONCURRENT` | Runs allowed at the same time. Default 6. |
 | `TRUST_PROXY` | Set to `1` only behind a proxy you control that sets `X-Forwarded-For`. |
@@ -65,7 +66,7 @@ vercel env add TRUST_PROXY production   # value: 1
 vercel deploy --prod
 ```
 
-Vercel imports `server.js` and calls its exported handler; `vercel.json` adds the security headers to static files. On Vercel the rate limiter and pending approvals are kept per function instance, so limits are approximate. For strict limits or live paid lookups at scale, move that state to a shared store or use the single-container option below.
+Vercel imports `server.js` and calls its exported handler; `vercel.json` adds the security headers to static files. On Vercel the rate limiter is kept per function instance, so limits are approximate; for strict limits, move that state to a shared store or use the single-container option below. Approvals for paid lookups are signed tokens, so any instance can check them.
 
 ### Container
 
@@ -76,7 +77,7 @@ docker run -p 8080:8080 --env-file .env vocata
 
 Set `ACCESS_CODE` and `CONTACT_EMAIL` before sharing the URL. Behind a load balancer or platform proxy, also set `TRUST_PROXY=1` so rate limits apply per visitor.
 
-Run one instance. The rate limiter and pending approvals live in memory, so several instances would each keep their own.
+Run one instance. The rate limiter lives in memory, so several instances would each keep their own.
 
 ## Test
 
