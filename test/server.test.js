@@ -28,7 +28,7 @@ test('health, status and pages respond with security headers', async () => {
   assert.equal(st.ready, false);
   assert.equal(st.agents.length, 6);
   assert.equal(JSON.stringify(st).includes('open-sesame'), false);
-  for (const p of ['/', '/privacy', '/terms', '/styles.css', '/app.js', '/favicon.svg', '/robots.txt']) {
+  for (const p of ['/', '/privacy', '/terms', '/styles.css', '/app.js', '/site.js', '/favicon.svg', '/favicon.ico', '/robots.txt']) {
     const r = await fetch(base + p);
     assert.equal(r.status, 200, p);
     assert.match(r.headers.get('content-security-policy'), /script-src 'self'/);

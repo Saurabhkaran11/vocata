@@ -340,9 +340,9 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Cross-Origin-Opener-Policy': 'same-origin',
 };
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function createServer() {
+// The request handler is exported on its own so a serverless host can call it directly.
+function createHandler() {
   const limiter = createRateLimiter({ max: CFG.rateMax, windowMs: CFG.rateWindowMs });
   const sweep = setInterval(() => {
     limiter.sweep();
@@ -356,11 +356,7 @@ function createServer() {
 
   function serveFile(req, res, file, status = 200) {
     const ext = path.extname(file);
-    let data = fs.readFileSync(file);
-    if (ext === '.html') {
-      const contact = CFG.contact ? `<a href="mailto:${escapeHtml(CFG.contact)}">${escapeHtml(CFG.contact)}</a>` : 'the operator of this site';
-      data = Buffer.from(data.toString('utf8').replaceAll('{{CONTACT}}', contact));
-    }
+    const data = fs.readFileSync(file);
     res.writeHead(status, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600', 'Content-Length': data.length });
     res.end(req.method === 'HEAD' ? undefined : data);
   }
@@ -398,7 +394,7 @@ function createServer() {
     }
   }
 
-  return http.createServer(async (req, res) => {
+  return async (req, res) => {
     const started = Date.now();
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
     let pathname = '/';
@@ -427,8 +423,9 @@ function createServer() {
       console.error(`Request failed: ${e.message}`);
       if (!res.headersSent) json(res, 500, { error: 'Something went wrong.' }); else res.end();
     }
-  });
+  };
 }
+const createServer = () => http.createServer(createHandler());
 
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e?.message || e));
 
@@ -442,4 +439,6 @@ if (require.main === module) {
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
 }
 
-module.exports = { createServer, CFG };
+// Serverless hosts (Vercel) import this file and call its default export for each request.
+module.exports = createHandler();
+Object.assign(module.exports, { createServer, createHandler, CFG });
